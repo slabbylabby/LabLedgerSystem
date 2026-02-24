@@ -1,0 +1,35 @@
+﻿<nav class="navbar navbar-light bg-white position-relative">
+
+    <div class="container-fluid d-flex px-2">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="d-flex align-items-center px-3" @onclick:stopPropagation>
+            <span class="bi bi-house me-2"></span>
+            <span class="navbar-brand mb-0">Audit Trail</span>
+        </div>
+    </div>
+    <!--
+    TODO: navbar collapse WIP
+
+    <div class="collapse position-absolute top-100 start-0 end-0" id="navbarToggleExternalContent" style="z-index: 1000;">
+        <div class="bg-light p-3 shadow">
+            <h5 class="h5">Menu Options</h5>
+            <span class="text-muted">Toggleable via the navbar brand.</span>
+        </div>
+    </div>
+    -->
+</nav>
+
+
+@code {
+    private bool collapseNavMenu = true;
+
+    //private string NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

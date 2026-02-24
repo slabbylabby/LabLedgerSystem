@@ -1,0 +1,125 @@
+﻿@page "/"
+@using System.Collections.Generic
+@using System.Threading.Tasks
+@using LabLedgerSystem.Domain.Entities
+@using LabLedgerSystem.UI.Components
+@using Microsoft.AspNetCore.Components.Web
+
+<PageTitle>WorkHub</PageTitle>
+<div>
+    <Grid TItem="Request"
+          AllowFiltering="true"
+          AllowPaging="true"
+          AllowSorting="true"
+          AllowSelection="true"
+          Class="table table-hover table-bordered table-striped"
+          DataProvider="EmployeesDataProvider"
+          PageSize="5"
+          Responsive="true"
+          RowKeySelector="(req) => req.Id"
+          SelectedItemsChanged="OnSelectedItemsChanged"
+          SelectionMode="GridSelectionMode.Multiple">
+
+        <GridColumns>
+            <GridColumn TItem="Request" HeaderText="Id" PropertyName="Id" SortKeySelector="item => item.Id">
+                <!-- @context.Id -->
+            </GridColumn>
+
+            <GridColumn TItem="Request" HeaderText="Barcode" PropertyName="Name" FilterTextboxWidth="50" FilterTextboxWidthUnit="Unit.Barcode" SortKeySelector="item => item.Name">
+                <!-- @context.Name -->
+            </GridColumn>
+
+            <GridColumn TItem="Request" HeaderText="Well Position" PropertyName="Designation" SortKeySelector="item => item.WellPosition">
+                <!-- @context.Designation -->
+            </GridColumn>
+
+            <GridColumn TItem="Request" HeaderText="Audit Text" PropertyName="DOJ" SortKeySelector="item => item.AuditText">
+                <!-- @context.DOJ -->
+            </GridColumn>
+
+            <GridColumn TItem="Request" HeaderText="Audit Type" PropertyName="IsActive" SortKeySelector="item => item.AuditType">
+                <!-- @context.IsActive -->
+            </GridColumn>
+
+            <GridColumn TItem="Request" HeaderText="Created On" PropertyName="IsActive" SortKeySelector="item => item.CreatedOn">
+                <!-- @context.IsActive -->
+            </GridColumn>
+
+            <GridColumn TItem="Request" HeaderText="Modified By" PropertyName="IsActive" SortKeySelector="item => item.ModifiedBy">
+                <!-- @context.IsActive -->
+            </GridColumn>
+        </GridColumns>
+
+    </Grid>
+
+    <div class="mt-3">
+        Selected Items Count: @selectedEmployees.Count
+    </div>
+
+    <div class="mt-2">
+        Selected Employees:
+        <ul>
+            @foreach (var emp in selectedEmployees)
+            {
+                <li>@emp.Name</li>
+            }
+        </ul>
+    </div>
+</div>
+
+@code {
+    private IEnumerable<Request> requests = default!;
+
+    private HashSet<Request> selectedEmployees = new();
+
+    // Fix: Define placeholder types for GridDataProviderRequest and GridDataProviderResult
+    public class GridDataProviderRequest<T>
+    {
+        public IEnumerable<T> ApplyTo(IEnumerable<T> source) => source;
+    }
+
+    public class GridDataProviderResult<T>
+    {
+        public IEnumerable<T> Data { get; set; }
+        public int TotalCount { get; set; }
+        public GridDataProviderResult(IEnumerable<T> data, int totalCount)
+        {
+            Data = data;
+            TotalCount = totalCount;
+        }
+    }
+
+    private async Task<GridDataProviderResult<Request>> EmployeesDataProvider(GridDataProviderRequest<Request> request)
+    {
+        if (requests is null)
+            requests = GetRequests();
+
+        var data = request.ApplyTo(requests);
+        return await Task.FromResult(new GridDataProviderResult<Request>(data, data.Count()));
+    }
+
+    private IEnumerable<Request> GetRequests()
+    {
+        return new List<Request>
+        {
+            new Request { Id = 107, Name = "Alice", Designation = "AI Engineer", DOJ = new DateOnly(1998, 11, 17), IsActive = true },
+            new Request { Id = 103, Name = "Bob", Designation = "Senior DevOps Engineer", DOJ = new DateOnly(1985, 1, 5), IsActive = true },
+            new Request { Id = 106, Name = "John", Designation = "Data Engineer", DOJ = new DateOnly(1995, 4, 17), IsActive = true },
+            new Request { Id = 104, Name = "Pop", Designation = "Associate Architect", DOJ = new DateOnly(1985, 6, 8), IsActive = false },
+            new Request { Id = 105, Name = "Ronald", Designation = "Senior Data Engineer", DOJ = new DateOnly(1991, 8, 23), IsActive = true },
+            new Request { Id = 102, Name = "Line", Designation = "Architect", DOJ = new DateOnly(1977, 1, 12), IsActive = true },
+            new Request { Id = 101, Name = "Daniel", Designation = "Architect", DOJ = new DateOnly(1977, 1, 12), IsActive = true },
+            new Request { Id = 113, Name = "Merlin", Designation = "Senior Consultant", DOJ = new DateOnly(1989, 10, 2), IsActive = true },
+            new Request { Id = 117, Name = "Sharna", Designation = "Data Analyst", DOJ = new DateOnly(1994, 5, 12), IsActive = true },
+            new Request { Id = 108, Name = "Zayne", Designation = "Data Analyst", DOJ = new DateOnly(1991, 1, 1), IsActive = true },
+            new Request { Id = 109, Name = "Isha", Designation = "App Maker", DOJ = new DateOnly(1996, 7, 1), IsActive = true },
+            new Request { Id = 111, Name = "Glenda", Designation = "Data Engineer", DOJ = new DateOnly(1994, 1, 12), IsActive = true },
+        };
+    }
+
+    private Task OnSelectedItemsChanged(HashSet<Request> employees)
+    {
+        selectedEmployees = employees is not null && employees.Any() ? employees : new();
+        return Task.CompletedTask;
+    }
+}

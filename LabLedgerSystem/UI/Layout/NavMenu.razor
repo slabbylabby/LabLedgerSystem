@@ -1,0 +1,80 @@
+﻿@using Microsoft.AspNetCore.Components.Routing
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+        <form class="d-flex pb-1">
+            <div class="input-group">
+                <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-secondary" type="submit">
+                    <span class="bi bi-search"></span>
+                </button>
+            </div>
+        </form>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Work Hub
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="newRequest">
+                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> New Request
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="fulfillmentHub">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Fulfillment Hub
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="searches">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Searches
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="distributionApproval">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Dsitribution Approval
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="cascade">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Cascade
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="moveContainers">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Move Containers
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="postProcessing">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Post Processing
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="shipping">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Shipping
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="operations">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Operations (CM ONLY)
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="admin">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Admin
+            </NavLink>
+        </div>
+    </nav>
+</div>
+
