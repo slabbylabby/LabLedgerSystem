@@ -1,11 +1,20 @@
+using LabLedgerSystem.Application.Interfaces;
+using LabLedgerSystem.Application.Services;
+using LabLedgerSystem.Infrastructure.Data;
 using LabLedgerSystem.UI.Components;
-
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddDbContext<LabLedgerSystemDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("LedgerConnection")));
+
+builder.Services.AddScoped<ISampleService, SampleService>();
 
 var app = builder.Build();
 
